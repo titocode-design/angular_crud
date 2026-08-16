@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "hello-world-app": {
+    "angular-crud-app": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,7 +13,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/hello-world-app",
+            "outputPath": "dist/angular-crud-app",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -59,10 +59,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "hello-world-app:build:production"
+              "buildTarget": "angular-crud-app:build:production"
             },
             "development": {
-              "buildTarget": "hello-world-app:build:development"
+              "buildTarget": "angular-crud-app:build:development"
             }
           },
           "defaultConfiguration": "development"

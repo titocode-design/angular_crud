@@ -1,1 +1,45 @@
-<h1>hello world</h1>
+<div style="padding: 20px; font-family: Arial, sans-serif; max-width: 700px; margin: auto;">
+  <h2>Student Management System (Angular + PHP + SQL)</h2>
+
+  <div style="background: #f8f9fa; padding: 15px; border-radius: 6px; margin-bottom: 20px; border: 1px solid #ddd;">
+    <h3>{{ editId ? 'Edit Student Details' : 'Add New Student' }}</h3>
+    
+    <div style="margin-bottom: 10px;">
+      <input [(ngModel)]="name" placeholder="Full Name" style="padding: 8px; width: 30%; margin-right: 5px;">
+      <input [(ngModel)]="email" placeholder="Email Address" style="padding: 8px; width: 30%; margin-right: 5px;">
+      <input [(ngModel)]="course" placeholder="Course" style="padding: 8px; width: 25%;">
+    </div>
+
+    <button (click)="saveStudent()" style="padding: 8px 16px; background: #28a745; color: white; border: none; cursor: pointer; border-radius: 4px;">
+      {{ editId ? 'Update' : 'Add Student' }}
+    </button>
+    <button *ngIf="editId" (click)="resetForm()" style="margin-left: 5px; padding: 8px 16px; background: #6c757d; color: white; border: none; cursor: pointer; border-radius: 4px;">
+      Cancel
+    </button>
+  </div>
+
+  <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse; text-align: left;">
+    <thead>
+      <tr style="background: #e9ecef;">
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let s of students">
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.course }}</td>
+        <td>
+          <button (click)="editStudent(s)" style="background: #ffc107; color: black; border: none; padding: 5px 10px; cursor: pointer; margin-right: 5px; border-radius: 3px;">Edit</button>
+          <button (click)="deleteStudent(s.id)" style="background: #dc3545; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px;">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="students.length === 0">
+        <td colspan="4" style="text-align: center; color: gray;">No record found in SQL database.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
